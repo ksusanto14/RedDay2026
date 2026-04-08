@@ -1,0 +1,1 @@
+I want to create a multi agent orchestration cirriculum application that creates custom classes for people.

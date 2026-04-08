@@ -1,0 +1,59 @@
+# ACE — Code Owners
+# Each line assigns review responsibility for a path.
+# Syntax: <pattern> <@user-or-team> [<@user-or-team> ...]
+# The last matching pattern takes precedence.
+# Replace @handle values with actual GitHub usernames before use.
+
+# Catch-all: Tech Lead reviews anything not explicitly assigned
+*                                   @arch
+
+# Infrastructure & CI/CD
+/.github/                           @arch @plat
+/infra/                             @plat
+/docker-compose.yml                 @plat
+/Makefile                           @plat
+
+# API Server
+/apps/api/                          @be1
+/apps/api/routers/auth*             @be1 @arch
+/apps/api/routers/admin*            @be1
+
+# Agent Framework & Workers
+/packages/agents/                   @be2 @arch
+/packages/agents/orchestrator*      @arch @be2
+/packages/agents/intake*            @be2
+/packages/agents/planner*           @be2 @arch
+/packages/agents/content*           @be2
+/packages/agents/assessor*          @be2
+/packages/agents/adaptor*           @be2 @arch
+/packages/agents/prompt_guard*      @arch @be2
+
+# Data Layer
+/packages/db/                       @be1 @be3
+/packages/db/migrations/            @be1 @arch
+/packages/db/vector*                @be3
+
+# Frontend — Web App
+/apps/web/                          @fe1 @fe2
+/apps/web/components/chat*          @fe2
+/apps/web/components/editor*        @fe2
+/apps/web/components/admin*         @fe1
+
+# Shared Packages
+/packages/shared/                   @arch
+
+# Security-sensitive files — require architect sign-off
+/packages/agents/prompt_guard*      @arch
+/apps/api/middleware/auth*          @arch @be1
+/packages/db/migrations/*rls*       @arch @be1
+/packages/db/migrations/*encrypt*   @arch @be1
+
+# Test suites
+/tests/load/                        @qa @plat
+/tests/e2e/                         @qa
+/tests/adversarial/                 @arch @qa
+
+# Docs
+/docs/                              @arch
+/docs/spec001.md                    @arch
+/docs/planning001.md                @arch

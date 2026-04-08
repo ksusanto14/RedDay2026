@@ -1,0 +1,118 @@
+name: User Story
+description: New feature or capability derived from the ACE spec
+title: "[US-NNN] Short description of what the user wants"
+labels: ["type:feature"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## User Story
+        Follow the format below. Reference `docs/planning001.md` for story IDs, acceptance criteria, and sprint assignments.
+
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Epic
+      options:
+        - "EPIC-01: Platform Foundation"
+        - "EPIC-02: Auth & User Management"
+        - "EPIC-03: Agent Orchestration Framework"
+        - "EPIC-04: Intake Agent & Onboarding"
+        - "EPIC-05: Planner Agent & Curriculum"
+        - "EPIC-06: Content Agent & Lesson Delivery"
+        - "EPIC-07: Assessor Agent & Grading"
+        - "EPIC-08: Adaptor Agent & Adaptive Loop"
+        - "EPIC-09: Code Sandbox"
+        - "EPIC-10: Instructor Portal"
+        - "EPIC-11: Admin Dashboard"
+        - "EPIC-12: Security & Compliance"
+        - "EPIC-13: Observability & Scale"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - "P0 — Blocker"
+        - "P1 — Must have this sprint"
+        - "P2 — Should have this sprint"
+        - "P3 — Nice to have"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - "Phase 1 — Foundation (Weeks 1-4)"
+        - "Phase 2 — Core Loop (Weeks 5-8)"
+        - "Phase 3 — Adaptation & Exercises (Weeks 9-12)"
+        - "Phase 4 — Instructor & Admin (Weeks 13-16)"
+        - "Phase 5 — Hardening & Scale (Weeks 17-20)"
+    validations:
+      required: true
+
+  - type: input
+    id: story_points
+    attributes:
+      label: Story Points
+      description: "Fibonacci: 1, 2, 3, 5, 8, 13"
+      placeholder: "5"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user_story
+    attributes:
+      label: User Story
+      description: "As a [persona], I want to [goal] so that [benefit]."
+      placeholder: |
+        As a **learner**, I want to ...
+        so that ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: "Specific, testable conditions that must be met. Use checkboxes."
+      placeholder: |
+        - [ ] Condition 1
+        - [ ] Condition 2
+        - [ ] Condition 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: "Story IDs or GitHub issue numbers this story depends on."
+      placeholder: "US-001, US-003"
+
+  - type: textarea
+    id: spec_reference
+    attributes:
+      label: Spec Reference
+      description: "Section(s) in spec001.md this story implements."
+      placeholder: "§4.1 F-OB-01, §8.2 LearnerProfile"
+
+  - type: textarea
+    id: definition_of_done
+    attributes:
+      label: Definition of Done
+      description: "What does 'done' look like? Test, demo, or metric that proves it."
+      placeholder: "Playwright E2E test passes; P99 latency < 2s confirmed in CI."
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Open Questions
+      description: "Anything the team needs to decide or be aware of."

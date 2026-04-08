@@ -1,0 +1,4 @@
+celery==5.4.0
+redis==5.2.1
+pydantic==2.10.3
+anthropic==0.42.0

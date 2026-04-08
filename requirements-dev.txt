@@ -1,0 +1,25 @@
+# ─── Development & Test Dependencies ─────────────────────────────────────────
+# Install: pip install -r requirements-dev.txt
+
+# ── App dependencies (install all for local dev) ──────────────────────────────
+-r apps/api/requirements.txt
+-r packages/db/requirements.txt
+-r packages/agents/requirements.txt
+-r packages/shared/requirements.txt
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+httpx==0.28.1              # async TestClient for FastAPI
+fakeredis==2.26.2          # in-memory Redis for unit tests
+aiosqlite==0.20.0          # SQLite async driver for unit tests
+
+# ── Code quality ──────────────────────────────────────────────────────────────
+black==24.10.0
+isort==5.13.2
+flake8==7.1.1
+mypy==1.13.0
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1
